@@ -67,6 +67,12 @@ repositories {
         url = "https://thedarkcolour.github.io/KotlinForForge/"
     }
 
+    maven {
+        name = 'ModKit'
+        url = 'https://jitpack.io'
+        content { includeGroup 'com.github.thedarkcolour' }
+    }
+
 }
 
 version = mod_version
@@ -129,7 +135,7 @@ legacyForge {
 }
 jar {
     manifest.attributes([
-            "MixinConfigs": "examplemod.mixins.json"
+            "MixinConfigs": "symtech.mixins.json"
     ])
 }
 
@@ -145,7 +151,7 @@ dependencies {
     modCompileOnly("mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}")
     modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
-    modRuntimeOnly("dev.emi:emi-forge:${emi_version}+${minecraft_version}")
+//    modRuntimeOnly("dev.emi:emi-forge:${emi_version}+${minecraft_version}")
     modRuntimeOnly("curse.maven:jade-324717:5390389")
 
     // GregTech and dependencies
@@ -157,6 +163,56 @@ dependencies {
     // lombok
     compileOnly 'org.projectlombok:lombok:1.18.24'
     annotationProcessor 'org.projectlombok:lombok:1.18.24'
+
+    // Patchouli
+    modImplementation("curse.maven:patchouli-${patchouli_id}")
+    // ModKit DEV ONLY
+    modImplementation('com.github.thedarkcolour:ModKit:cc8f1c11ec')
+    // Forestry
+    modImplementation("curse.maven:forestry-community-edition-${forestry_id}")
+
+    // Curios
+    // Compile against only the API artifact
+    modCompileOnly("top.theillusivec4.curios:curios-forge:${curios_version}:api")
+    // Use the full Curios API jar at runtime
+    modRuntimeOnly("top.theillusivec4.curios:curios-forge:${curios_version}")
+
+    // Xaeros's Minimap
+    modImplementation("curse.maven:xaeros-minimap-263420:6778028")
+
+    // Ferrite Core
+    modImplementation("curse.maven:ferritecore-429235:4810975")
+
+    // Modern Fix
+    modImplementation("curse.maven:modernfix-790626:6837713")
+
+    // Embeddium
+    modImplementation("curse.maven:embeddium-908741:5681725")
+
+    // Oculus
+    modImplementation("curse.maven:oculus-581495:6020952")
+
+    // Euphoria Patches
+    modImplementation("curse.maven:euphoria-patches-915902:6987509")
+
+    // Guide ME
+    modImplementation("curse.maven:guideme-1173950:7127447")
+
+    // AE2
+    modImplementation("curse.maven:applied-energistics-2-223794:7148487")
+
+    // Architectury
+    modImplementation("curse.maven:architectury-api-419699:5137938")
+
+    // Rhino
+    modImplementation("curse.maven:rhino-416294:6186971")
+
+    // Kube JS
+    modImplementation("curse.maven:kubejs-238086:5853326")
+
+    modImplementation("curse.maven:classic-pipes-1351745:7344370")
+
+    modImplementation("curse.maven:storage-drawers-223852:6994481")
 }
 
 // See com.example.examplemod.mixin.DummyMixin for information about mixins
@@ -178,6 +234,9 @@ tasks.named('processResources', ProcessResources).configure {
             "gtceu_version": gtceu_version,
     ]
     inputs.properties(properties)
+
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
 
     filesMatching("META-INF/mods.toml") {
         expand properties + [project: project]
