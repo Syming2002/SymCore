@@ -1,4 +1,4 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
@@ -7,6 +7,8 @@ import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
+import com.syming.symtech.common.compat.forestry.STMaterialMutationCondition;
+import com.syming.symtech.common.compat.forestry.STTaxa;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.item.ItemStack;

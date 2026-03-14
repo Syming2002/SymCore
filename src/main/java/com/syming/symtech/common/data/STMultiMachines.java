@@ -5,6 +5,8 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.pattern.FactoryBlockPattern;
 
+import com.gregtechceu.gtceu.api.pattern.util.RelativeDirection;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 
 import com.syming.symtech.SymTechMod;
@@ -28,21 +30,21 @@ public class STMultiMachines {
             .recipeType(STRecipeTypes.MEGA_INDUSTRIAL_APIARY)
             .appearanceBlock(CASING_MEGA_INDUSTRIAL_APIARY)
             .pattern(multiblockMachineDefinition -> FactoryBlockPattern.start()
-                    .aisle("    XXX    ", "    ###    ", "    ###    ", "    ###    ", "    XXX    ")
-                    .aisle("   XXXXX   ", "   #   #   ", "   #   #   ", "   #   #   ", "   XXXXX   ")
-                    .aisle("  XXXXXXX  ", "  #     #  ", "  #     #  ", "  #     #  ", "  XXXXXXX  ")
-                    .aisle("  XXXXXXX  ", "  #  A  #  ", "  #     #  ", "  #     #  ", "  XXXXXXX  ")
-                    .aisle("  XXXXXXX  ", "  #     #  ", "  #     #  ", "  #     #  ", "  XXXXXXX  ")
-                    .aisle("   XXXXX   ", "   #   #   ", "   #   #   ", "   #   #   ", "   XXXXX   ")
-                    .aisle("    XSX    ", "    ###    ", "    ###    ", "    ###    ", "    XXX    ")
+                    .aisle("       ", "       ", "       ", "       ", "       ", "       ")
+                    .aisle("       ", "  AAA  ", "  AGA  ", "  AGA  ", "  AAA  ", "       ")
+                    .aisle("  AAA  ", " A   A ", " A   A ", " A   A ", " A   A ", "  AAA  ")
+                    .aisle("  AAA  ", " A S A ", " G   G ", " G   G ", " A   A ", "  AAA  ")
+                    .aisle("  AAA  ", " A   A ", " A   A ", " A   A ", " A   A ", "  AAA  ")
+                    .aisle("       ", "  AAA  ", "  AGA  ", "  AGA  ", "  AAA  ", "       ")
+                    .aisle("       ", "       ", "       ", "       ", "       ", "       ")
                     .where('S', controller(blocks(multiblockMachineDefinition.getBlock())))
-                    .where('X', blocks(CASING_MEGA_INDUSTRIAL_APIARY.get()).or(autoAbilities(
+                    .where('A', blocks(CASING_MEGA_INDUSTRIAL_APIARY.get()).or(blocks(Blocks.IRON_DOOR)).or(autoAbilities(
                             multiblockMachineDefinition.getRecipeTypes(), true, false, true, true, false, false)))
                     .where(' ', any())
-                    .where('A', blocks(ApicultureBlocks.BASE.get(BlockTypeApiculture.APIARY).block()))
-                    .where('#', blocks(Blocks.GLASS)).build())
+                    .where('G', blocks(Blocks.GLASS).or(blocks(Blocks.IRON_DOOR))).build())
             .workableCasingModel(SymTechMod.id("block/casings/solid/machine_casing_mega_industrial_apiary"),
-                    GTCEu.id("block/multiblock/electric_blast_furnace"))
+                    SymTechMod.id("block/multiblock/mega_industrial_apiary"))
+
             .register();
 
     public static void init() {}

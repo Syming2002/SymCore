@@ -1,4 +1,4 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import com.gregtechceu.gtceu.GTCEu;
 

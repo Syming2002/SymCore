@@ -1,10 +1,12 @@
 package com.syming.symtech.common.data;
 
+import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.ingredient.NBTPredicateIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.nbtpredicate.NBTPredicate;
 import com.gregtechceu.gtceu.api.recipe.ingredient.nbtpredicate.NBTPredicates;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 
+import com.gregtechceu.gtceu.utils.GTUtil;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -15,13 +17,14 @@ import forestry.api.apiculture.genetics.IBeeSpecies;
 import forestry.api.core.IProduct;
 import forestry.api.genetics.IGenome;
 import forestry.api.genetics.alleles.BeeChromosomes;
-import forestry.api.genetics.alleles.IFloatAllele;
 import forestry.api.genetics.alleles.IIntegerAllele;
 import forestry.core.utils.SpeciesUtil;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
+
+import static forestry.api.genetics.alleles.ForestryAlleles.*;
 
 public class STRecipeInit {
 
@@ -30,23 +33,19 @@ public class STRecipeInit {
     }
 
     private static void megaIndustrialApiaryMachine(Consumer<FinishedRecipe> provider) {
-        System.out.println("megaIndustrialApiaryMachine recipe registered");
         for (IBeeSpecies beeSpecies : SpeciesUtil.getAllBeeSpecies()) {
             if (beeSpecies.id().toString().contains("forestry")) {
                 ItemStack queenStack = beeSpecies.createStack(BeeLifeStage.QUEEN);
 
                 if (queenStack.getTag() != null) {
-                    System.out.println("queenStack tag: " + queenStack.getTag());
                     NBTPredicate forestryPredicate = NBTPredicates.eqString(
                             "ForgeCaps.Parent.genome.forestry:bee_species.active", "forestry:" + getId(beeSpecies));
-
-                    System.out.println("Forestry predicate: " + forestryPredicate);
 
                     GTRecipeBuilder builder = STRecipeTypes.MEGA_INDUSTRIAL_APIARY
                             .recipeBuilder(getId(beeSpecies) + '_' + "recipes")
                             .notConsumable(new NBTPredicateIngredient(queenStack, forestryPredicate))
-                            .EUt(getFertility(beeSpecies))
-                            .duration(getSpeed(beeSpecies));
+                            .EUt(getPollination(beeSpecies))
+                            .duration(getLifespan(beeSpecies));
 
                     Map<Item, Integer> outputs = collectBeeOutputs(beeSpecies);
 
@@ -64,17 +63,14 @@ public class STRecipeInit {
                 ItemStack queenStack = beeSpecies.createStack(BeeLifeStage.QUEEN);
 
                 if (queenStack.getTag() != null) {
-                    System.out.println("queenStack tag: " + queenStack.getTag());
                     NBTPredicate symtechPredicate = NBTPredicates.eqString(
                             "ForgeCaps.Parent.genome.forestry:bee_species.active", "symtech:" + getId(beeSpecies));
-
-                    System.out.println("SymTech predicate: " + symtechPredicate);
 
                     GTRecipeBuilder builder = STRecipeTypes.MEGA_INDUSTRIAL_APIARY
                             .recipeBuilder(getId(beeSpecies) + '_' + "recipes")
                             .notConsumable(new NBTPredicateIngredient(queenStack, symtechPredicate))
-                            .EUt(getFertility(beeSpecies))
-                            .duration(getSpeed(beeSpecies));
+                            .EUt(getPollination(beeSpecies))
+                            .duration(getLifespan(beeSpecies));
 
                     Map<Item, Integer> outputs = collectBeeOutputs(beeSpecies);
 
@@ -94,18 +90,24 @@ public class STRecipeInit {
         return beeSpecies.id().getPath().toLowerCase();
     }
 
-    private static int getFertility(IBeeSpecies beeSpecies) {
+    private static int getPollination(IBeeSpecies beeSpecies) {
         IBee bee = beeSpecies.createIndividual();
         IGenome genome = bee.getGenome();
-        IIntegerAllele fertility = genome.getActiveAllele(BeeChromosomes.FERTILITY);
-        return fertility.value() * 20;
+        IIntegerAllele pollination = genome.getActiveAllele(BeeChromosomes.POLLINATION);
+        return GTValues.VH[pollination.value() / GTValues.IV];
     }
 
-    private static int getSpeed(IBeeSpecies beeSpecies) {
+    private static int getLifespan(IBeeSpecies beeSpecies) {
         IBee bee = beeSpecies.createIndividual();
         IGenome genome = bee.getGenome();
-        IFloatAllele speed = genome.getActiveAllele(BeeChromosomes.SPEED);
-        return (int) speed.value() * 20;
+        IIntegerAllele lifespan = genome.getActiveAllele(BeeChromosomes.LIFESPAN);
+        if (lifespan == LIFESPAN_SHORTEST) {
+            return GTValues.VH[lifespan.value() / GTValues.IV];
+        } else if (lifespan == LIFESPAN_IMMORTAL) {
+            return GTValues.VH[GTValues.IV];
+        } else {
+            return GTValues.VH[lifespan.value() / 25];
+        }
     }
 
     private static Map<Item, Integer> collectBeeOutputs(IBeeSpecies species) {

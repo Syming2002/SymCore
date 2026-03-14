@@ -1,4 +1,4 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -21,5 +21,6 @@ public class STBeesCoreClientHandler implements IClientModuleHandler {
                 ApicultureItems.BEE_PRINCESS.item(),
                 ApicultureItems.BEE_QUEEN.item());
         event.register(ClientManager.FORESTRY_ITEM_COLOR, STBeesApicultureItems.ST_BEES_COMB.itemArray());
+        event.register(ClientManager.FORESTRY_ITEM_COLOR, STBeesApicultureItems.ST_BEES_DROP.itemArray());
     }
 }

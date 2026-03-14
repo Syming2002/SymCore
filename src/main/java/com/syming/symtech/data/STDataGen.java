@@ -1,8 +1,9 @@
 package com.syming.symtech.data;
 
-import com.syming.symtech.common.compat.forestry.STBeesApicultureItems;
-import com.syming.symtech.common.compat.forestry.STBeesEnumHoneyComb;
-import com.syming.symtech.common.compat.forestry.STBeesSpecies;
+import com.syming.symtech.common.compat.forestry.bee.STBeesApicultureItems;
+import com.syming.symtech.common.compat.forestry.bee.STBeesEnumBeeDrop;
+import com.syming.symtech.common.compat.forestry.bee.STBeesEnumHoneyComb;
+import com.syming.symtech.common.compat.forestry.bee.STBeesSpecies;
 import com.syming.symtech.common.registry.STRegistration;
 import com.tterrag.registrate.providers.ProviderType;
 import forestry.api.apiculture.genetics.IBeeSpecies;
@@ -15,12 +16,24 @@ public class STDataGen {
         for (STBeesEnumHoneyComb honeyComb : STBeesEnumHoneyComb.values()) {
             registerForestryComb(honeyComb);
         }
+
+        for (STBeesEnumBeeDrop honeyDrop : STBeesEnumBeeDrop.values()) {
+            registerForestryDrop(honeyDrop);
+        }
+
     }
 
     private static void registerForestryComb(STBeesEnumHoneyComb honeyComb) {
         STRegistration.REGISTRATE.addDataGenerator(ProviderType.ITEM_MODEL, registrateItemModelProvider -> {
             registrateItemModelProvider.withExistingParent(STBeesApicultureItems.ST_BEES_COMB.get(honeyComb).getName(),
                     registrateItemModelProvider.modLoc("item/bee_comb"));
+        });
+    }
+
+    private static void registerForestryDrop(STBeesEnumBeeDrop honeyDrop) {
+        STRegistration.REGISTRATE.addDataGenerator(ProviderType.ITEM_MODEL, registrateItemModelProvider -> {
+            registrateItemModelProvider.withExistingParent(STBeesApicultureItems.ST_BEES_DROP.get(honeyDrop).getName(),
+                    registrateItemModelProvider.modLoc("item/bee_drop"));
         });
     }
 

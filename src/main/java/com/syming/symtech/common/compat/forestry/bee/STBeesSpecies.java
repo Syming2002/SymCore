@@ -1,8 +1,8 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import net.minecraft.resources.ResourceLocation;
 
-import static com.syming.symtech.common.compat.forestry.STBeesModule.symtech;
+import static com.syming.symtech.common.compat.forestry.bee.STBeesModule.symtech;
 
 public class STBeesSpecies {
 

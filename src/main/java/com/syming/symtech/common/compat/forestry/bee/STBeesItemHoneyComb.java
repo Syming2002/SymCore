@@ -1,9 +1,11 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import net.minecraft.world.item.ItemStack;
 
 import forestry.core.items.ItemForestry;
 import forestry.core.items.definitions.IColoredItem;
+
+import static com.gregtechceu.gtceu.api.GTValues.V;
 
 public class STBeesItemHoneyComb extends ItemForestry implements IColoredItem {
 
@@ -25,6 +27,36 @@ public class STBeesItemHoneyComb extends ItemForestry implements IColoredItem {
             return enumHoneyComb.getPrimaryColor().getRGB();
         } else {
             return enumHoneyComb.getSecondaryColor().getRGB();
+        }
+    }
+
+    public enum VoltageComb {
+        ULV,
+        LV,
+        MV,
+        HV,
+        EV,
+        IV,
+        LuV,
+        ZPM,
+        UV,
+        UHV,
+        UEV,
+        UIV,
+        UXV,
+        OpV,
+        MAX;
+
+        public int getVoltage() {
+            return (int) V[this.ordinal()];
+        }
+
+        public int getCentrifugeTime() {
+            return 128 * (Math.max(1, ordinal()));
+        }
+
+        public int getCentrifugeEnergy() {
+            return this == VoltageComb.ULV ? 5 : (getVoltage() / 16) * 15;
         }
     }
 }

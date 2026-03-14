@@ -36,7 +36,6 @@ public class SymTechMod {
 
     static {
         REGISTRATE.creativeModeTab(() -> STCreativeTabs.ST_TAB);
-        REGISTRATE.creativeModeTab(() -> STCreativeTabs.ST_FORESTRY_TAB);
     }
 
     public SymTechMod() {

@@ -133,11 +133,11 @@ legacyForge {
         }
     }
 }
-jar {
-    manifest.attributes([
-            "MixinConfigs": "symtech.mixins.json"
-    ])
-}
+//jar {
+//    manifest.attributes([
+//            "MixinConfigs": "symtech.mixins.json"
+//    ])
+//}
 
 apply from: "$rootDir/gradle/scripts/spotless.gradle"
 
@@ -178,13 +178,16 @@ dependencies {
     modRuntimeOnly("top.theillusivec4.curios:curios-forge:${curios_version}")
 
     // Xaeros's Minimap
-    modImplementation("curse.maven:xaeros-minimap-263420:6778028")
+    modImplementation("curse.maven:xaeros-minimap-263420:7598586")
 
     // Ferrite Core
     modImplementation("curse.maven:ferritecore-429235:4810975")
 
     // Modern Fix
     modImplementation("curse.maven:modernfix-790626:6837713")
+
+    // Immediately Fast
+//    modImplementation("curse.maven:immediatelyfast-686911:7537759")
 
     // Embeddium
     modImplementation("curse.maven:embeddium-908741:5681725")
@@ -216,10 +219,10 @@ dependencies {
 }
 
 // See com.example.examplemod.mixin.DummyMixin for information about mixins
-mixin {
-    add sourceSets.main, "mixins.${mod_id}.refmap.json"
-    config "${mod_id}.mixins.json"
-}
+//mixin {
+//    add sourceSets.main, "mixins.${mod_id}.refmap.json"
+//    config "${mod_id}.mixins.json"
+//}
 
 tasks.named('processResources', ProcessResources).configure {
     var properties = [

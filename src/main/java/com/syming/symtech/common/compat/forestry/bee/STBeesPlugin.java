@@ -1,4 +1,4 @@
-package com.syming.symtech.common.compat.forestry;
+package com.syming.symtech.common.compat.forestry.bee;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import static com.syming.symtech.common.compat.forestry.STBeesModule.symtech;
+import static com.syming.symtech.common.compat.forestry.bee.STBeesModule.symtech;
 
 public class STBeesPlugin implements IForestryPlugin {
 
@@ -43,6 +43,10 @@ public class STBeesPlugin implements IForestryPlugin {
 
     private static Supplier<List<ItemStack>> getHoneyComb(STBeesEnumHoneyComb enumHoneyComb) {
         return () -> List.of(STBeesApicultureItems.ST_BEES_COMB.stack(enumHoneyComb));
+    }
+
+    private static Supplier<List<ItemStack>> getBeeDrop(STBeesEnumBeeDrop enumBeeDrop) {
+        return () -> List.of(STBeesApicultureItems.ST_BEES_DROP.stack(enumBeeDrop));
     }
 
     private static Supplier<List<ItemStack>> getForestryComb(EnumHoneyComb enumHoneyComb) {
