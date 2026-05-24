@@ -28,7 +28,7 @@ public class STAddon implements IGTAddon {
     public void addRecipes(Consumer<FinishedRecipe> provider) {
         STRecipeTypes.init();
         STRecipeInit.init(provider);
-        CombRecipes.initForestryCombRecipes(provider);
+
     }
 
     @Override

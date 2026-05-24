@@ -152,6 +152,8 @@ dependencies {
     modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 //    modRuntimeOnly("dev.emi:emi-forge:${emi_version}+${minecraft_version}")
+    modRuntimeOnly("curse.maven:txnilib-1104882:6533724")
+    modRuntimeOnly("curse.maven:distraction-free-recipes-1167848:6110178")
     modRuntimeOnly("curse.maven:jade-324717:5390389")
 
     // GregTech and dependencies
@@ -170,6 +172,8 @@ dependencies {
     modImplementation('com.github.thedarkcolour:ModKit:cc8f1c11ec')
     // Forestry
     modImplementation("curse.maven:forestry-community-edition-${forestry_id}")
+    // Mo Bees
+    modImplementation("curse.maven:mo-bees-1256969:6820708")
 
     // Curios
     // Compile against only the API artifact
@@ -216,6 +220,8 @@ dependencies {
     modImplementation("curse.maven:classic-pipes-1351745:7344370")
 
     modImplementation("curse.maven:storage-drawers-223852:6994481")
+
+    modImplementation("curse.maven:nbtedit-reborn-678133:5984630")
 }
 
 // See com.example.examplemod.mixin.DummyMixin for information about mixins

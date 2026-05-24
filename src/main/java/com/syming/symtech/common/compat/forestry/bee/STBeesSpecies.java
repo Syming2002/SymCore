@@ -11,7 +11,7 @@ public class STBeesSpecies {
     public static final ResourceLocation SLIMEBALL = symtech("bee_slimeball");
     public static final ResourceLocation PEAT = symtech("bee_peat");
     public static final ResourceLocation STICKYRESIN = symtech("bee_stickyresin");
-    public static final ResourceLocation COAL = symtech("bee_coal");
+    public static final ResourceLocation COAL = symtech("bee_coaled");
     public static final ResourceLocation OIL = symtech("bee_oil");
     public static final ResourceLocation ASH = symtech("bee_ash");
     public static final ResourceLocation APATITE = symtech("bee_apatite");

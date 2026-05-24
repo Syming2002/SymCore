@@ -1,88 +1,335 @@
 package com.syming.symtech.common.data;
 
-import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.recipe.ingredient.NBTPredicateIngredient;
 import com.gregtechceu.gtceu.api.recipe.ingredient.nbtpredicate.NBTPredicate;
 import com.gregtechceu.gtceu.api.recipe.ingredient.nbtpredicate.NBTPredicates;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 
-import com.gregtechceu.gtceu.utils.GTUtil;
+import com.syming.symtech.common.compat.forestry.recipes.CombRecipes;
+import forestry.api.apiculture.genetics.IBee;
+import forestry.api.genetics.IGenome;
+import forestry.api.genetics.alleles.BeeChromosomes;
 import net.minecraft.data.recipes.FinishedRecipe;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import forestry.api.apiculture.genetics.BeeLifeStage;
-import forestry.api.apiculture.genetics.IBee;
 import forestry.api.apiculture.genetics.IBeeSpecies;
 import forestry.api.core.IProduct;
-import forestry.api.genetics.IGenome;
-import forestry.api.genetics.alleles.BeeChromosomes;
-import forestry.api.genetics.alleles.IIntegerAllele;
 import forestry.core.utils.SpeciesUtil;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
-
-import static forestry.api.genetics.alleles.ForestryAlleles.*;
 
 public class STRecipeInit {
 
     public static void init(Consumer<FinishedRecipe> consumer) {
         megaIndustrialApiaryMachine(consumer);
+        CombRecipes.initForestryCombRecipes(consumer);
     }
 
     private static void megaIndustrialApiaryMachine(Consumer<FinishedRecipe> provider) {
         for (IBeeSpecies beeSpecies : SpeciesUtil.getAllBeeSpecies()) {
+            IBee bee = beeSpecies.createIndividual();
+            ItemStack queenStack = bee.createStack(BeeLifeStage.QUEEN);
+
+            List<IProduct> products = beeSpecies.getProducts();
+
+            List<IProduct> specialities = beeSpecies.getSpecialties();
+
+            GTRecipeBuilder builder = STRecipeTypes.MEGA_INDUSTRIAL_APIARY.recipeBuilder(getId(beeSpecies) + '_' + "recipe");
+
+            IGenome genome = bee.getGenome();
+
+            queenStack.getOrCreateTag().putString("beeSpecies", getId(beeSpecies));
+
+            List<NBTPredicate> predicates = new ArrayList<>();
+
+            // Get species tag for getting the colors of the bees in JEI recipes
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "beeSpecies",
+                            getId(beeSpecies)
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.analyzed",
+                            Boolean.toString(bee.isPristine())
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.health",
+                            Integer.toString(bee.getHealth())
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.max_health",
+                            Integer.toString(bee.getMaxHealth())
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.pristine",
+                            Boolean.toString(bee.isPristine())
+                    )
+            );
+
+            // Active Alleles NBT
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:cave_dwelling.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.CAVE_DWELLING).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:fertility.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.FERTILITY).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:speed.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.SPEED).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:temperature_tolerance.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.TEMPERATURE_TOLERANCE).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:territory.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.TERRITORY).value()
+                    )
+            );
+
+            // Species
+
             if (beeSpecies.id().toString().contains("forestry")) {
-                ItemStack queenStack = beeSpecies.createStack(BeeLifeStage.QUEEN);
-
-                if (queenStack.getTag() != null) {
-                    NBTPredicate forestryPredicate = NBTPredicates.eqString(
-                            "ForgeCaps.Parent.genome.forestry:bee_species.active", "forestry:" + getId(beeSpecies));
-
-                    GTRecipeBuilder builder = STRecipeTypes.MEGA_INDUSTRIAL_APIARY
-                            .recipeBuilder(getId(beeSpecies) + '_' + "recipes")
-                            .notConsumable(new NBTPredicateIngredient(queenStack, forestryPredicate))
-                            .EUt(getPollination(beeSpecies))
-                            .duration(getLifespan(beeSpecies));
-
-                    Map<Item, Integer> outputs = collectBeeOutputs(beeSpecies);
-
-                    for (Map.Entry<Item, Integer> entry : outputs.entrySet()) {
-                        builder.chancedOutput(
-                                new ItemStack(entry.getKey()),
-                                entry.getValue(),
-                                1000);
-                    }
-                    builder.save(provider);
-                }
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.active",
+                                "forestry:" + genome.getActiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
             }
 
+            if (beeSpecies.id().toString().contains("mobees")) {
+
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.active",
+                                "mobees:" + genome.getActiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
+            }
             if (beeSpecies.id().toString().contains("symtech")) {
-                ItemStack queenStack = beeSpecies.createStack(BeeLifeStage.QUEEN);
-
-                if (queenStack.getTag() != null) {
-                    NBTPredicate symtechPredicate = NBTPredicates.eqString(
-                            "ForgeCaps.Parent.genome.forestry:bee_species.active", "symtech:" + getId(beeSpecies));
-
-                    GTRecipeBuilder builder = STRecipeTypes.MEGA_INDUSTRIAL_APIARY
-                            .recipeBuilder(getId(beeSpecies) + '_' + "recipes")
-                            .notConsumable(new NBTPredicateIngredient(queenStack, symtechPredicate))
-                            .EUt(getPollination(beeSpecies))
-                            .duration(getLifespan(beeSpecies));
-
-                    Map<Item, Integer> outputs = collectBeeOutputs(beeSpecies);
-
-                    for (Map.Entry<Item, Integer> entry : outputs.entrySet()) {
-                        builder.chancedOutput(
-                                new ItemStack(entry.getKey()),
-                                entry.getValue(),
-                                1000);
-                    }
-                    builder.save(provider);
-                }
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.active",
+                                "symtech:" + genome.getActiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
             }
+
+            // Species
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:lifespan.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.LIFESPAN).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:bee_effect.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.EFFECT).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:pollination.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.POLLINATION).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:flower_type.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.FLOWER_TYPE).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:tolerates_rain.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.TOLERATES_RAIN).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:activity.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.ACTIVITY).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:humidity_tolerance.active",
+                            "forestry:" + genome.getActiveAllele(BeeChromosomes.HUMIDITY_TOLERANCE).value()
+                    )
+            );
+            
+            // Inactive Alleles NBT
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:cave_dwelling.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.CAVE_DWELLING).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:fertility.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.FERTILITY).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:speed.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.SPEED).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:temperature_tolerance.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.TEMPERATURE_TOLERANCE).value()
+                    )
+            );
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:territory.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.TERRITORY).value()
+                    )
+            );
+
+            // Species
+
+            if (beeSpecies.id().toString().contains("forestry")) {
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.inactive",
+                                "forestry:" + genome.getInactiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
+            }
+
+            if (beeSpecies.id().toString().contains("mobees")) {
+
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.inactive",
+                                "mobees:" + genome.getInactiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
+            }
+            if (beeSpecies.id().toString().contains("symtech")) {
+                predicates.add(
+                        NBTPredicates.eqString(
+                                "ForgeCaps.Parent.genome.forestry:bee_species.inactive",
+                                "symtech:" + genome.getInactiveAllele(BeeChromosomes.SPECIES).value().id().getPath()
+                        )
+                );
+            }
+
+            // Species
+
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:lifespan.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.LIFESPAN).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:bee_effect.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.EFFECT).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:pollination.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.POLLINATION).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:flower_type.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.FLOWER_TYPE).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:tolerates_rain.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.TOLERATES_RAIN).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:activity.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.ACTIVITY).value()
+                    )
+            );
+            predicates.add(
+                    NBTPredicates.eqString(
+                            "ForgeCaps.Parent.genome.forestry:humidity_tolerance.inactive",
+                            "forestry:" + genome.getInactiveAllele(BeeChromosomes.HUMIDITY_TOLERANCE).value()
+                    )
+            );
+            
+            System.out.println(predicates);
+
+            NBTPredicate combined = NBTPredicates.any(predicates);
+
+            builder.notConsumable(new NBTPredicateIngredient(queenStack, combined));
+
+            for (IProduct product : products) {
+
+                float finalChance = product.chance() * 10000;
+
+                builder
+                        .EUt(getEUtFromProducts(beeSpecies))
+                        .chancedOutput(new ItemStack(product.item()), (int) finalChance, 1000)
+                        .duration(getDurationFromProducts(beeSpecies));
+            }
+
+            for (IProduct speciality : specialities) {
+
+                float finalChance = speciality.chance() * 10000;
+
+                builder
+                        .EUt(getEUtFromProducts(beeSpecies))
+                        .chancedOutput(new ItemStack(speciality.item()), (int) finalChance, 1000)
+                        .duration(getDurationFromProducts(beeSpecies));
+            }
+            builder.save(provider);
         }
     }
 
@@ -90,50 +337,69 @@ public class STRecipeInit {
         return beeSpecies.id().getPath().toLowerCase();
     }
 
-    private static int getPollination(IBeeSpecies beeSpecies) {
-        IBee bee = beeSpecies.createIndividual();
-        IGenome genome = bee.getGenome();
-        IIntegerAllele pollination = genome.getActiveAllele(BeeChromosomes.POLLINATION);
-        return GTValues.VH[pollination.value() / GTValues.IV];
+    private static long getEUtFromProducts(IBeeSpecies beeSpecies) {
+
+        long totalEUt = 0;
+
+        totalEUt += getProductEUt(beeSpecies);
+
+        return totalEUt;
     }
 
-    private static int getLifespan(IBeeSpecies beeSpecies) {
-        IBee bee = beeSpecies.createIndividual();
-        IGenome genome = bee.getGenome();
-        IIntegerAllele lifespan = genome.getActiveAllele(BeeChromosomes.LIFESPAN);
-        if (lifespan == LIFESPAN_SHORTEST) {
-            return GTValues.VH[lifespan.value() / GTValues.IV];
-        } else if (lifespan == LIFESPAN_IMMORTAL) {
-            return GTValues.VH[GTValues.IV];
-        } else {
-            return GTValues.VH[lifespan.value() / 25];
+    private static int getDurationFromProducts(IBeeSpecies beeSpecies) {
+
+        List<IProduct> products = beeSpecies.getProducts();
+        List<IProduct> specialities = beeSpecies.getSpecialties();
+
+        float minChance = Float.MAX_VALUE;
+
+        for (IProduct product : products) {
+            float chance = product.chance();
+            if (chance > 0 && chance < minChance) {
+                minChance = chance;
+            }
         }
+
+        for (IProduct speciality : specialities) {
+            float c = speciality.chance();
+            if (c > 0 && c < minChance) {
+                minChance = c;
+            }
+        }
+
+        float chance = Math.max(0.0001F, Math.min(minChance, 1.0F));
+
+        double rarity = -Math.log10(chance);
+
+        int base = 200;
+
+        int duration = (int) (base * (1.0 + rarity));
+
+        return Math.max(20, duration);
     }
 
-    private static Map<Item, Integer> collectBeeOutputs(IBeeSpecies species) {
-        Map<Item, Integer> outputs = new HashMap<>();
+    private static long getProductEUt(IBeeSpecies beeSpecies) {
+        List<IProduct> products = beeSpecies.getProducts();
+        List<IProduct> specialities = beeSpecies.getSpecialties();
 
-        for (IProduct product : species.getProducts()) {
-            addProduct(outputs, product);
+        float minChance = Float.MAX_VALUE;
+
+        for (IProduct product : products) {
+            float chance = product.chance();
+            if (chance > 0 && chance < minChance) {
+                minChance = chance;
+            }
         }
 
-        for (IProduct product : species.getProducts()) {
-            addProduct(outputs, product);
+        for (IProduct speciality : specialities) {
+            float c = speciality.chance();
+            if (c > 0 && c < minChance) {
+                minChance = c;
+            }
         }
 
-        for (IProduct product : species.getSpecialties()) {
-            addProduct(outputs, product);
-        }
+        double rarity = -Math.log10(minChance);
 
-        return outputs;
-    }
-
-    private static void addProduct(Map<Item, Integer> map, IProduct product) {
-        ItemStack stack = product.createStack();
-        Item item = stack.getItem();
-
-        int chance = (int) (product.chance() * 10000);
-
-        map.put(item, chance);
+        return (long) (500 * rarity * rarity);
     }
 }
