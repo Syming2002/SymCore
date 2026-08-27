@@ -135,7 +135,7 @@ legacyForge {
 }
 //jar {
 //    manifest.attributes([
-//            "MixinConfigs": "symtech.mixins.json"
+//            "MixinConfigs": "symcore.mixins.json"
 //    ])
 //}
 
@@ -152,9 +152,11 @@ dependencies {
     modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
 //    modRuntimeOnly("dev.emi:emi-forge:${emi_version}+${minecraft_version}")
-    modRuntimeOnly("curse.maven:txnilib-1104882:6533724")
-    modRuntimeOnly("curse.maven:distraction-free-recipes-1167848:6110178")
+//    modRuntimeOnly("curse.maven:txnilib-1104882:6533724")
+//    modRuntimeOnly("curse.maven:distraction-free-recipes-1167848:6110178")
     modRuntimeOnly("curse.maven:jade-324717:5390389")
+    modImplementation("curse.maven:just-enough-threads-${jei_threads_id}")
+    modImplementation("curse.maven:jeioptimizer-${jei_optimizer_id}")
 
     // GregTech and dependencies
     modImplementation("com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}:slim") { transitive = false }
@@ -221,7 +223,7 @@ dependencies {
 
     modImplementation("curse.maven:storage-drawers-223852:6994481")
 
-    modImplementation("curse.maven:nbtedit-reborn-678133:5984630")
+    modImplementation("curse.maven:nbt-copy-980715:6352773")
 }
 
 // See com.example.examplemod.mixin.DummyMixin for information about mixins

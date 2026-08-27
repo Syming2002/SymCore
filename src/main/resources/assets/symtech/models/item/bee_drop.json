@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "symtech:item/bee_drop.0",
-    "layer1": "symtech:item/bee_drop.1"
-  }
-}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "symcore:block/machine/lv_industrial_apiary",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "symcore:block/machine/lv_industrial_apiary",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "symcore:block/machine/lv_industrial_apiary"
+    },
+    "facing=south": {
+      "model": "symcore:block/machine/lv_industrial_apiary",
+      "y": 180
+    },
+    "facing=up": {
+      "gtceu:z": 180,
+      "model": "symcore:block/machine/lv_industrial_apiary",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "symcore:block/machine/lv_industrial_apiary",
+      "y": 270
+    }
+  }
+}

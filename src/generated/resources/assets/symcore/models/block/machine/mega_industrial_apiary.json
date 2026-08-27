@@ -1,0 +1,98 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "symcore:mega_industrial_apiary",
+  "texture_overrides": {
+    "all": "gtceu:block/casings/steam/bronze/top"
+  },
+  "variants": {
+    "is_formed=false,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_paused",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_paused",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_paused"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_active",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_active",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_active"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_active",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_active",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_paused",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_paused",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_paused"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_active",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_active",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtceu:block/casings/steam/bronze/top",
+          "overlay_back": "symcore:block/multiblock/mega_industrial_apiary/overlay_back_active",
+          "overlay_front": "symcore:block/multiblock/mega_industrial_apiary/overlay_front_active",
+          "overlay_side": "symcore:block/multiblock/mega_industrial_apiary/overlay_side_active"
+        }
+      }
+    }
+  }
+}

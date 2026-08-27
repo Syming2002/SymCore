@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.syming.symcore.mixin",
+  "plugin": "com.syming.symcore.mixin.SymCoreMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "symcore.refmap.json",
+  "minVersion": "0.8",
+  "mixins": [
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
