@@ -67,11 +67,14 @@
   "allele.forestry.bee_species.symcore.bee_uranium": "ɯnıuɐɹ∩",
   "allele.forestry.bee_species.symcore.bee_xenon": "uouǝX",
   "allele.forestry.bee_species.symcore.bee_zinc": "ɔuıZ",
+  "block.symcore.ev_cryogenic_hatch": "ɥɔʇɐH ɔıuǝboʎɹƆ ΛƎϛ§",
   "block.symcore.ev_gaz_intake_hatch": "ɥɔʇɐH ǝʞɐʇuI zɐ⅁ ΛƎϛ§",
   "block.symcore.ev_industrial_apiary": "ʎɹɐıdⱯ ןɐıɹʇsnpuI ΛƎϛ§",
   "block.symcore.hv_industrial_apiary": "ʎɹɐıdⱯ ןɐıɹʇsnpuI ΛH9§",
+  "block.symcore.iv_cryogenic_hatch": "ɥɔʇɐH ɔıuǝboʎɹƆ ΛI6§",
   "block.symcore.iv_gaz_intake_hatch": "ɥɔʇɐH ǝʞɐʇuI zɐ⅁ ΛI6§",
   "block.symcore.iv_industrial_apiary": "ʎɹɐıdⱯ ןɐıɹʇsnpuI ΛI6§",
+  "block.symcore.luv_cryogenic_hatch": "ɥɔʇɐH ɔıuǝboʎɹƆ ΛnꞀp§",
   "block.symcore.luv_gaz_intake_hatch": "ɥɔʇɐH ǝʞɐʇuI zɐ⅁ ΛnꞀp§",
   "block.symcore.luv_industrial_apiary": "ʎɹɐıdⱯ ןɐıɹʇsnpuI ΛnꞀp§",
   "block.symcore.lv_industrial_apiary": "ʎɹɐıdⱯ ןɐıɹʇsnpuI ΛꞀㄥ§",
@@ -157,5 +160,6 @@
   "item.symcore.bee_comb_uranium": "qɯoƆ ɯnıuɐɹ∩",
   "item.symcore.bee_comb_xenon": "qɯoƆ uouǝX",
   "item.symcore.bee_comb_zinc": "qɯoƆ ɔuıZ",
+  "material.symcore.cryotheum": "ɯnǝɥʇoʎɹƆ",
   "mutation.symcore.block_of": "%s ɟo ʞɔoןᗺ"
 }

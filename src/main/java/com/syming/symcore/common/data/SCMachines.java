@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachin
 import com.gregtechceu.gtceu.utils.FormattingUtil;
 import com.syming.symcore.SymCoreMod;
 import com.syming.symcore.common.machine.electric.IndustrialApiaryMachine;
+import com.syming.symcore.common.machine.part.CryogenicHatchPart;
 import com.syming.symcore.common.machine.part.GazIntakeHatchPart;
 import com.syming.symcore.common.registry.SCRegistration;
 import net.minecraft.network.chat.Component;
@@ -22,6 +23,22 @@ public class SCMachines {
     public static void init() {
         SCMultiMachines.init();
     }
+
+    public static final MachineDefinition[] CRYOGENIC_HATCH = registerTieredMachines(SCRegistration.REGISTRATE,
+            "cryogenic_hatch",
+            (holder, tier) -> new CryogenicHatchPart(holder, tier, FluidHatchPartMachine.INITIAL_TANK_CAPACITY_1X * tier, 1),
+            (tier, builder) -> {
+                String var10001 = GTValues.VNF[tier];
+                builder.langValue(var10001 + " " + "Cryogenic Hatch")
+                        .rotationState(RotationState.ALL)
+                        .colorOverlayTieredHullModel(GTCEu.id("block/overlay/machine/" + OVERLAY_FLUID_HATCH_INPUT), GTCEu.id("block/overlay/machine/overlay_pipe"), SymCoreMod.id("block/overlay/machine/overlay_cryogenic_pipe_in_emissive"))
+                        .abilities(PartAbility.IMPORT_FLUIDS, PartAbility.IMPORT_FLUIDS_1X)
+                        .modelProperty(GTMachineModelProperties.IS_FORMED, false)
+                        .tooltips(new Component[]{Component.translatable("sc.machine." + "cryogenic_hatch" + ".tooltip")})
+                        .allowCoverOnFront(true);
+                builder.tooltips(new Component[]{Component.translatable("gtceu.universal.tooltip.fluid_storage_capacity", new Object[]{FormattingUtil.formatNumbers(CryogenicHatchPart.getTankCapacity(FluidHatchPartMachine.INITIAL_TANK_CAPACITY_1X, tier))})});
+                return builder.register();
+            }, GTValues.tiersBetween(GTValues.EV, GTValues.LuV));
 
     public static final MachineDefinition[] GAZ_INTAKE_HATCH = registerTieredMachines(SCRegistration.REGISTRATE,
             "gaz_intake_hatch",

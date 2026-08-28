@@ -67,11 +67,14 @@
   "allele.forestry.bee_species.symcore.bee_uranium": "Uranium",
   "allele.forestry.bee_species.symcore.bee_xenon": "Xenon",
   "allele.forestry.bee_species.symcore.bee_zinc": "Zinc",
+  "block.symcore.ev_cryogenic_hatch": "§5EV Cryogenic Hatch",
   "block.symcore.ev_gaz_intake_hatch": "§5EV Gaz Intake Hatch",
   "block.symcore.ev_industrial_apiary": "§5EV Industrial Apiary",
   "block.symcore.hv_industrial_apiary": "§6HV Industrial Apiary",
+  "block.symcore.iv_cryogenic_hatch": "§9IV Cryogenic Hatch",
   "block.symcore.iv_gaz_intake_hatch": "§9IV Gaz Intake Hatch",
   "block.symcore.iv_industrial_apiary": "§9IV Industrial Apiary",
+  "block.symcore.luv_cryogenic_hatch": "§dLuV Cryogenic Hatch",
   "block.symcore.luv_gaz_intake_hatch": "§dLuV Gaz Intake Hatch",
   "block.symcore.luv_industrial_apiary": "§dLuV Industrial Apiary",
   "block.symcore.lv_industrial_apiary": "§7LV Industrial Apiary",
@@ -157,5 +160,6 @@
   "item.symcore.bee_comb_uranium": "Uranium Comb",
   "item.symcore.bee_comb_xenon": "Xenon Comb",
   "item.symcore.bee_comb_zinc": "Zinc Comb",
+  "material.symcore.cryotheum": "Cryotheum",
   "mutation.symcore.block_of": "Block of %s"
 }

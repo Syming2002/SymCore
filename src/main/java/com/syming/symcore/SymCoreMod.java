@@ -1,6 +1,8 @@
 package com.syming.symcore;
 
 import com.gregtechceu.gtceu.api.GTCEuAPI;
+import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialEvent;
+import com.gregtechceu.gtceu.api.data.chemical.material.event.MaterialRegistryEvent;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.utils.FormattingUtil;
@@ -41,6 +43,10 @@ public class SymCoreMod {
 
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+
+        modEventBus.addListener(this::registerMaterials);
+        modEventBus.addListener(this::addMaterials);
+
         modEventBus.addGenericListener(GTRecipeType.class, this::registerRecipeTypes);
         modEventBus.addGenericListener(MachineDefinition.class, this::registerMachines);
 
@@ -53,6 +59,14 @@ public class SymCoreMod {
         SCBlocks.init();
         SCDataGen.init();
         SCCreativeTabs.init();
+    }
+
+    private void registerMaterials(MaterialRegistryEvent event) {
+        GTCEuAPI.materialManager.createRegistry(SymCoreMod.MOD_ID);
+    }
+
+    private void addMaterials(MaterialEvent event) {
+        SCMaterials.init();
     }
 
     public void registerMachines(GTCEuAPI.RegisterEvent<ResourceLocation, MachineDefinition> event) {

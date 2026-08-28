@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "symcore:block/machine/iv_cryogenic_hatch",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "symcore:block/machine/iv_cryogenic_hatch",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "symcore:block/machine/iv_cryogenic_hatch"
+    },
+    "facing=south": {
+      "model": "symcore:block/machine/iv_cryogenic_hatch",
+      "y": 180
+    },
+    "facing=up": {
+      "gtceu:z": 180,
+      "model": "symcore:block/machine/iv_cryogenic_hatch",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "symcore:block/machine/iv_cryogenic_hatch",
+      "y": 270
+    }
+  }
+}

@@ -24,6 +24,10 @@ public class SCCreativeTabs {
                         output.accept(SCMultiMachines.MEGA_INDUSTRIAL_APIARY.asStack());
 
                         for (int i : GTValues.tiersBetween(GTValues.EV, GTValues.LuV)) {
+                            output.accept(SCMachines.CRYOGENIC_HATCH[i].asStack());
+                        }
+
+                        for (int i : GTValues.tiersBetween(GTValues.EV, GTValues.LuV)) {
                             output.accept(SCMachines.GAZ_INTAKE_HATCH[i].asStack());
                         }
 
