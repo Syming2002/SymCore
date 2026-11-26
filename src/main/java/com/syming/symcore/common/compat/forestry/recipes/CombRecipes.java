@@ -4,28 +4,26 @@ import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.syming.symcore.common.compat.forestry.bee.SCBeesItemHoneyComb;
 import forestry.api.apiculture.genetics.IBeeSpecies;
 import forestry.api.core.IProduct;
+import forestry.apiculture.bees.EnumHoneyComb;
+import forestry.apiculture.bees.EnumPollenCluster;
+import forestry.apiculture.bees.EnumPropolis;
+import forestry.apiculture.bees.ItemHoneyComb;
 import forestry.apiculture.features.ApicultureItems;
-import forestry.apiculture.items.EnumHoneyComb;
-import forestry.apiculture.items.EnumPollenCluster;
-import forestry.apiculture.items.EnumPropolis;
-import forestry.apiculture.items.ItemHoneyComb;
 import forestry.core.features.CoreItems;
-import forestry.core.utils.SpeciesUtil;
-import net.minecraft.data.recipes.FinishedRecipe;
+import forestry.core.platform.util.SpeciesUtil;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.util.function.Consumer;
-
 public class CombRecipes {
 
-    public static void initForestryCombRecipes(Consumer<FinishedRecipe> consumer) {
+    public static void initForestryCombRecipes(RecipeOutput recipeOutput) {
 
         ItemStack beesWax = CoreItems.BEESWAX.stack();
         ItemStack refractoryWax = CoreItems.REFRACTORY_WAX.stack();
 
-        ItemStack honeyDrop = ApicultureItems.HONEY_DROP.stack();
-        ItemStack honeyDew = ApicultureItems.HONEYDEW.stack();
+        ItemStack honeyDrop = CoreItems.HONEY_DROP.stack();
+        ItemStack honeyDew = CoreItems.HONEYDEW.stack();
 
         ItemStack propolis = ApicultureItems.PROPOLIS.stack(EnumPropolis.NORMAL);
 
@@ -38,9 +36,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 9000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(honeyDrop, 9000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.COCOA)) {
@@ -48,9 +46,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(new ItemStack(Items.COCOA_BEANS), 5000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(new ItemStack(Items.COCOA_BEANS), 5000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.SIMMERING)) {
@@ -58,9 +56,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(refractoryWax, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 7000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(refractoryWax, 10000)
+                                    .chancedOutput(honeyDrop, 7000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.STRINGY)) {
@@ -68,9 +66,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(propolis, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 4000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(propolis, 10000)
+                                    .chancedOutput(honeyDrop, 4000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.DRIPPING)) {
@@ -78,9 +76,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(honeyDew, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 4000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(honeyDew, 10000)
+                                    .chancedOutput(honeyDrop, 4000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.FROZEN)) {
@@ -88,11 +86,11 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 8000, 1000)
-                                    .chancedOutput(honeyDrop, 7000, 1000)
-                                    .chancedOutput(new ItemStack(Items.SNOWBALL), 4000, 1000)
-                                    .chancedOutput(ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.CRYSTALLINE), 2000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 8000)
+                                    .chancedOutput(honeyDrop, 7000)
+                                    .chancedOutput(new ItemStack(Items.SNOWBALL), 4000)
+                                    .chancedOutput(ApicultureItems.POLLEN_CLUSTER.stack(EnumPollenCluster.CRYSTALLINE), 2000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.SILKY)) {
@@ -100,9 +98,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(honeyDrop, 10000, 1000)
-                                    .chancedOutput(ApicultureItems.PROPOLIS.stack(EnumPropolis.SILKY), 8000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(honeyDrop, 10000)
+                                    .chancedOutput(ApicultureItems.PROPOLIS.stack(EnumPropolis.SILKY), 8000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.PARCHED)) {
@@ -110,9 +108,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 9000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(honeyDrop, 9000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.MYSTERIOUS)) {
@@ -120,9 +118,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(ApicultureItems.PROPOLIS.stack(EnumPropolis.PULSATING), 10000, 1000)
-                                    .chancedOutput(honeyDrop, 4000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(ApicultureItems.PROPOLIS.stack(EnumPropolis.PULSATING), 10000)
+                                    .chancedOutput(honeyDrop, 4000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.POWDERY)) {
@@ -130,10 +128,10 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 2000, 1000)
-                                    .chancedOutput(honeyDrop, 2000, 1000)
-                                    .chancedOutput(new ItemStack(Items.GUNPOWDER), 9000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 2000)
+                                    .chancedOutput(honeyDrop, 2000)
+                                    .chancedOutput(new ItemStack(Items.GUNPOWDER), 9000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.WHEATEN)) {
@@ -141,10 +139,10 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 2000, 1000)
-                                    .chancedOutput(honeyDrop, 2000, 1000)
-                                    .chancedOutput(new ItemStack(Items.WHEAT), 8000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 2000)
+                                    .chancedOutput(honeyDrop, 2000)
+                                    .chancedOutput(new ItemStack(Items.WHEAT), 8000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.MOSSY)) {
@@ -152,9 +150,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(honeyDrop, 9000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(honeyDrop, 9000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.KAOLIN)) {
@@ -162,9 +160,9 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(new ItemStack(Items.CLAY_BALL), 10000, 1000)
-                                    .chancedOutput(honeyDrop, 9000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(new ItemStack(Items.CLAY_BALL), 10000)
+                                    .chancedOutput(honeyDrop, 9000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.MELLOW)) {
@@ -172,10 +170,10 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(honeyDew, 6000, 1000)
-                                    .chancedOutput(beesWax, 2000, 1000)
-                                    .chancedOutput(new ItemStack(Items.QUARTZ), 3000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(honeyDew, 6000)
+                                    .chancedOutput(beesWax, 2000)
+                                    .chancedOutput(new ItemStack(Items.QUARTZ), 3000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.VINTAGE)) {
@@ -183,10 +181,10 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(honeyDew, 9000, 1000)
-                                    .chancedOutput(CoreItems.AMBER.stack(), 5000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(honeyDew, 9000)
+                                    .chancedOutput(CoreItems.AMBER.stack(), 5000)
+                                    .save(recipeOutput);
                         }
 
                         if (product.item() == ApicultureItems.BEE_COMBS.item(EnumHoneyComb.SCULKEN)) {
@@ -194,10 +192,10 @@ public class CombRecipes {
                                     .inputItems(product.item())
                                     .duration(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeTime())
                                     .EUt(SCBeesItemHoneyComb.VoltageComb.ULV.getCentrifugeEnergy())
-                                    .chancedOutput(beesWax, 10000, 1000)
-                                    .chancedOutput(ApicultureItems.EXPERIENCE_DROP.stack(), 9000, 1000)
-                                    .chancedOutput(new ItemStack(Items.SCULK), 2000, 1000)
-                                    .save(consumer);
+                                    .chancedOutput(beesWax, 10000)
+                                    .chancedOutput(ApicultureItems.EXPERIENCE_DROP.stack(), 9000)
+                                    .chancedOutput(new ItemStack(Items.SCULK), 2000)
+                                    .save(recipeOutput);
                         }
                     }
                 }

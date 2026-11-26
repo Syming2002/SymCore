@@ -1,13 +1,12 @@
 package com.syming.symcore.common.compat.forestry.bee;
 
+import forestry.core.platform.item.ITintedItem;
+import forestry.core.platform.item.ItemForestry;
 import net.minecraft.world.item.ItemStack;
-
-import forestry.core.items.ItemForestry;
-import forestry.core.items.definitions.IColoredItem;
 
 import static com.gregtechceu.gtceu.api.GTValues.V;
 
-public class SCBeesItemHoneyComb extends ItemForestry implements IColoredItem {
+public class SCBeesItemHoneyComb extends ItemForestry implements ITintedItem {
 
     private final SCBeesEnumHoneyComb enumHoneyComb;
 

@@ -24,6 +24,6 @@ public class SCBeesModule implements IForestryModule {
     }
 
     public static ResourceLocation symcore(String path) {
-        return new ResourceLocation(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 }

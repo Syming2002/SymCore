@@ -4,15 +4,14 @@ import com.gregtechceu.gtceu.api.addon.GTAddon;
 import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 
-import net.minecraft.data.recipes.FinishedRecipe;
-
 import com.syming.symcore.common.data.SCRecipeInit;
 import com.syming.symcore.common.data.SCRecipeTypes;
 import com.syming.symcore.common.registry.SCRegistration;
+import net.minecraft.data.recipes.RecipeOutput;
 
 import java.util.function.Consumer;
 
-@GTAddon
+@GTAddon(value = SymCoreMod.MOD_ID)
 public class SCAddon implements IGTAddon {
 
     @Override
@@ -21,17 +20,13 @@ public class SCAddon implements IGTAddon {
     }
 
     @Override
-    public void initializeAddon() {}
-
-    @Override
-    public void addRecipes(Consumer<FinishedRecipe> provider) {
+    public void addRecipes(RecipeOutput recipeOutput) {
         SCRecipeTypes.init();
-        SCRecipeInit.init(provider);
-
+        SCRecipeInit.init(recipeOutput);
     }
 
     @Override
-    public String addonModId() {
-        return SymCoreMod.MOD_ID;
+    public boolean requiresHighTier() {
+        return true;
     }
 }

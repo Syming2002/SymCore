@@ -1,16 +1,16 @@
 package com.syming.symcore.common.machine.electric;
 
+import brachy.modularui.ModularUI;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.IControllable;
-import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
-import com.gregtechceu.gtceu.api.machine.feature.IUIMachine;
+import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
-import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
 import forestry.api.IForestryApi;
-import forestry.api.climate.IBiomeProvider;
-import forestry.api.climate.IClimateProvider;
 import forestry.api.core.*;
-import forestry.core.errors.ErrorLogic;
+import forestry.api.core.climate.IBiomeProvider;
+import forestry.api.core.climate.IClimateProvider;
+import forestry.core.platform.errors.ErrorLogic;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -19,17 +19,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import org.jetbrains.annotations.Nullable;
 
-public class IndustrialApiaryMachine extends SimpleTieredMachine implements IErrorLogicSource, IClimateProvider, IBiomeProvider, ILocationProvider, IControllable, IUIMachine {
+public class IndustrialApiaryMachine extends SimpleTieredMachine implements IErrorLogicSource, IClimateProvider, IBiomeProvider, ILocationProvider, IControllable, IMuiMachine {
 
     private final ErrorLogic errorLogic = new ErrorLogic();
 
-    public IndustrialApiaryMachine(IMachineBlockEntity holder, int tier) {
-        super(holder, tier, GTMachineUtils.defaultTankSizeFunction);
+    public IndustrialApiaryMachine(BlockEntityCreationInfo blockEntityCreationInfo, int tier) {
+        super(blockEntityCreationInfo, tier, GTMachineUtils.defaultTankSizeFunction);
     }
 
     @Override
     public Holder<Biome> getBiome() {
-        return this.getLevel() != null ? this.getLevel().getBiome(getPos()) : null;
+        return this.getLevel() != null ? this.getLevel().getBiome(getBlockPos()) : null;
     }
 
     @Override
@@ -45,20 +45,5 @@ public class IndustrialApiaryMachine extends SimpleTieredMachine implements IErr
     @Override
     public IErrorLogic getErrorLogic() {
         return this.errorLogic;
-    }
-
-    @Override
-    public BlockPos getCoordinates() {
-        return this.getPos();
-    }
-
-    @Override
-    public @Nullable Level getWorldObj() {
-        return this.getLevel();
-    }
-
-    @Override
-    public ModularUI createUI(Player entityPlayer) {
-        return super.createUI(entityPlayer);
     }
 }

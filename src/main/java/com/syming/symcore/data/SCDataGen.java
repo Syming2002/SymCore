@@ -7,7 +7,7 @@ import com.syming.symcore.common.compat.forestry.bee.SCBeesSpecies;
 import com.syming.symcore.common.registry.SCRegistration;
 import com.tterrag.registrate.providers.ProviderType;
 import forestry.api.apiculture.genetics.IBeeSpecies;
-import forestry.core.utils.SpeciesUtil;
+import forestry.core.platform.util.SpeciesUtil;
 
 public class SCDataGen {
 

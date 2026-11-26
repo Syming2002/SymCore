@@ -1,22 +1,10 @@
 package com.syming.symcore.common.machine.part;
 
 import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
-import com.gregtechceu.gtceu.api.gui.GuiTextures;
-import com.gregtechceu.gtceu.api.gui.widget.TankWidget;
-import com.gregtechceu.gtceu.api.machine.IMachineBlockEntity;
-import com.gregtechceu.gtceu.api.machine.TickableSubscription;
-import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
-import com.gregtechceu.gtceu.api.machine.multiblock.part.TieredIOPartMachine;
-import com.gregtechceu.gtceu.api.machine.trait.NotifiableFluidTank;
-import com.gregtechceu.gtceu.api.transfer.fluid.CustomFluidTank;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.FluidHatchPartMachine;
-import com.lowdragmc.lowdraglib.gui.widget.ImageWidget;
-import com.lowdragmc.lowdraglib.gui.widget.LabelWidget;
-import com.lowdragmc.lowdraglib.gui.widget.Widget;
-import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
-import com.lowdragmc.lowdraglib.syncdata.ISubscription;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -24,10 +12,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraftforge.fluids.FluidStack;
-import net.minecraftforge.fluids.capability.IFluidHandler;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.jetbrains.annotations.Nullable;
 
 public class GazIntakeHatchPart extends FluidHatchPartMachine {
@@ -35,8 +23,8 @@ public class GazIntakeHatchPart extends FluidHatchPartMachine {
     private int fillAmount;
     private Fluid fillFluid;
 
-    public GazIntakeHatchPart(IMachineBlockEntity holder, int tier, int slots, int initialCapacity, int fillAmount) {
-        super(holder, tier, IO.IN, initialCapacity, slots);
+    public GazIntakeHatchPart(BlockEntityCreationInfo blockEntityCreationInfo, int tier, int slots, int initialCapacity, int fillAmount) {
+        super(blockEntityCreationInfo, tier, IO.IN, initialCapacity, slots);
         this.fillAmount = fillAmount;
     }
 
@@ -87,7 +75,7 @@ public class GazIntakeHatchPart extends FluidHatchPartMachine {
         super.clientTick();
 
         Direction facing = getFrontFacing();
-        BlockPos facingPos = new BlockPos(getPos().getX() + facing.getStepX(), getPos().getY() + facing.getStepY(), getPos().getZ() + facing.getStepZ());
+        BlockPos facingPos = new BlockPos(getBlockPos().getX() + facing.getStepX(), getBlockPos().getY() + facing.getStepY(), getBlockPos().getZ() + facing.getStepZ());
         if (getLevel() != null) {
             if (this.isWorkingEnabled() && getLevel().isEmptyBlock(facingPos)) {
                 airParticles();
@@ -108,7 +96,7 @@ public class GazIntakeHatchPart extends FluidHatchPartMachine {
             }
 
             Direction facing = getFrontFacing();
-            BlockPos facingPos = new BlockPos(getPos().getX() + facing.getStepX(), getPos().getY() + facing.getStepY(), getPos().getZ() + facing.getStepZ());
+            BlockPos facingPos = new BlockPos(getBlockPos().getX() + facing.getStepX(), getBlockPos().getY() + facing.getStepY(), getBlockPos().getZ() + facing.getStepZ());
 
 
             if (getOffsetTimer() % 20 == 0) {
@@ -124,13 +112,13 @@ public class GazIntakeHatchPart extends FluidHatchPartMachine {
         }
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public void airParticles() {
 
         float ran = 0.0F;
         ran = GTValues.RNG.nextFloat();
 
-        BlockPos pos = this.getPos();
+        BlockPos pos = this.getBlockPos();
         Direction facing = this.getFrontFacing();
         float xPos = facing.getStepX() * 0.76F + pos.getX() + 0.25F;
         float yPos = facing.getStepY() * 0.76F + pos.getY() + 0.65F;
@@ -159,7 +147,7 @@ public class GazIntakeHatchPart extends FluidHatchPartMachine {
                 xSpd, -ySpd, zSpd);
     }
 
-    @SideOnly(Side.CLIENT)
+    @OnlyIn(Dist.CLIENT)
     public void runAirEffect(float xPos, float yPos, float zPos, float xSpd, float ySpd, float zSpd) {
         if (getLevel() != null && getLevel().isClientSide()) {
             getLevel().addParticle(ParticleTypes.CLOUD, xPos, yPos, zPos, xSpd, ySpd, zSpd);

@@ -1,12 +1,10 @@
 package com.syming.symcore.common;
 
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.neoforged.bus.api.IEventBus;
 
 public class CommonProxy {
 
-    public CommonProxy() {
-        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    public CommonProxy(IEventBus eventBus) {
         eventBus.register(this);
     }
 }

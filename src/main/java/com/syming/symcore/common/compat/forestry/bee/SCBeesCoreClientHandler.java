@@ -1,11 +1,10 @@
 package com.syming.symcore.common.compat.forestry.bee;
 
-import net.minecraftforge.client.event.RegisterColorHandlersEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-
 import forestry.api.client.IClientModuleHandler;
 import forestry.apiculture.features.ApicultureItems;
-import forestry.core.models.ClientManager;
+import forestry.core.platform.models.ClientManager;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 
 public class SCBeesCoreClientHandler implements IClientModuleHandler {
 

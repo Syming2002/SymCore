@@ -1,10 +1,10 @@
 package com.syming.symcore.common.compat.forestry.bee;
 
-import forestry.core.items.ItemForestry;
-import forestry.core.items.definitions.IColoredItem;
+import forestry.core.platform.item.ITintedItem;
+import forestry.core.platform.item.ItemForestry;
 import net.minecraft.world.item.ItemStack;
 
-public class SCBeesItemBeeDrop extends ItemForestry implements IColoredItem {
+public class SCBeesItemBeeDrop extends ItemForestry implements ITintedItem {
 
     private final SCBeesEnumBeeDrop enumBeeDrop;
 

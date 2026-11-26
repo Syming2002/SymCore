@@ -1,5 +1,6 @@
 package com.syming.symcore.common.compat.forestry.bee;
 
+import forestry.apiculture.bees.EnumHoneyComb;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -8,7 +9,6 @@ import forestry.api.plugin.IApicultureRegistration;
 import forestry.api.plugin.IForestryPlugin;
 import forestry.api.plugin.IGeneticRegistration;
 import forestry.apiculture.features.ApicultureItems;
-import forestry.apiculture.items.EnumHoneyComb;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -20,12 +20,12 @@ public class SCBeesPlugin implements IForestryPlugin {
 
     @Override
     public void registerGenetics(IGeneticRegistration genetics) {
-        SCBeesTaxonomy.defineTaxa(genetics);
+//        SCBeesTaxonomy.defineTaxa(genetics);
     }
 
     @Override
     public void registerApiculture(IApicultureRegistration apiculture) {
-        SCBeesDefinition.defineNewSTBees(apiculture);
+//        SCBeesDefinition.defineNewSTBees(apiculture);
     }
 
     @Override

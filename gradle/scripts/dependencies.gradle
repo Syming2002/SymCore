@@ -1,0 +1,35 @@
+// The dependencies declaration declares all the mods and other dependencies that your project uses.
+dependencies {
+    compileOnly(libs.jetbrains.annotations)
+
+    // GregTech and dependencies
+    implementation(libs.gtceu) { transitive = false }
+    implementation(libs.mui)
+    implementation(libs.registrate)
+    implementation(libs.configuration)
+
+    // Registrate
+    api(libs.registrate)
+    // Configuration
+    api(libs.configuration)
+
+
+    // EMI, Jade
+    implementation(libs.emi)
+    runtimeOnly("curse.maven:jade-324717:8591319")
+
+
+    // lombok
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+
+
+    // ModKit DEV ONLY
+    implementation('com.github.thedarkcolour:ModKit:c0c491b35bf7c5785b933b27966a9c0b9dee4163')
+
+    // Patchouli
+    implementation("curse.maven:patchouli-306770:7730942")
+
+    // Forestry Community Edition
+    implementation("curse.maven:forestry-community-edition-1056828:9390077")
+}
